@@ -4,6 +4,9 @@ Driver for the Water Linked Sonar 3D-15
 """
 
 import json
+import os
+import signal
+
 from flask import Flask
 from sonar import SonarDriver
 
@@ -21,7 +24,7 @@ class API:
     def get_status(self) -> str:
         """
         Returns the driver status as a JSON containing the keys
-        status, orientation, hostname, and enabled
+        status, enabled, and hostname
 
         Returns:
             str: JSON string containing the driver status
@@ -46,4 +49,11 @@ if __name__ == "__main__":
         return app.send_static_file("index.html")
 
     driver.start()
-    app.run(host="0.0.0.0", port=80)
+
+    # the exec-form ENTRYPOINT makes this process PID 1, whose default SIGTERM
+    # disposition is "ignore"; install a handler so `docker stop` / reboots exit
+    # promptly instead of waiting out the full 10s kill grace period.
+    signal.signal(signal.SIGTERM, lambda *_: os._exit(0))
+
+    # threaded so a single slow/half-open client cannot block the 2s status poll
+    app.run(host="0.0.0.0", port=80, threaded=True)

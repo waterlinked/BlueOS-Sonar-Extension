@@ -23,6 +23,5 @@ setup(
         "Jinja2 == 2.10",
         "click == 7.1.2",
         "Werkzeug==1.0.1",
-        "requests",
     ],
 )

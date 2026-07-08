@@ -9,12 +9,15 @@ RUN mkdir -p /home/pi
 COPY app /home/pi/app
 RUN cd /home/pi/app && pip3 install .
 
-LABEL version="1.0.0"
+LABEL version="1.0.1"
 LABEL permissions='{\
   "ExposedPorts": {\
     "80/tcp": {}\
   },\
   "HostConfig": {\
+    "Binds": [\
+      "/root/.config:/root/.config"\
+    ],\
     "ExtraHosts": [\
       "host.docker.internal:host-gateway"\
     ],\
@@ -38,10 +41,10 @@ LABEL company='{\
   "name": "Water Linked",\
   "email": "support@waterlinked.com"\
 }'
-LABEL readme='https://raw.githubusercontent.com/waterlinked/BlueOS-Sonar-Extention/{tag}/README.md'
+LABEL readme='https://raw.githubusercontent.com/waterlinked/BlueOS-Sonar-Extension/main/README.md'
 LABEL links='{\
-  "website": "https://github.com/waterlinked/BlueOS-Sonar-Extention",\
-  "support": "https://github.com/waterlinked/BlueOS-Sonar-Extention/issues"\
+  "website": "https://github.com/waterlinked/BlueOS-Sonar-Extension",\
+  "support": "https://github.com/waterlinked/BlueOS-Sonar-Extension/issues"\
 }'
 LABEL type="device-integration"
 LABEL tags='[\
@@ -51,4 +54,4 @@ LABEL tags='[\
 ]'
 LABEL requirements="core >= 1.1"
 
-ENTRYPOINT /home/pi/app/main.py
+ENTRYPOINT ["/home/pi/app/main.py"]
